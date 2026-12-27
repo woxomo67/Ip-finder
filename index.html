@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s my IP?</title>
+<body style="font-family:system-ui;text-align:center;padding:3rem 1rem">
+<h1>Your public IP address</h1>
+<p id="ip" style="font-size:1.8rem;overflow-wrap:anywhere">Looking…</p>
+<script>
+const el = document.getElementById('ip');
+fetch('https://api64.ipify.org?format=json')
+  .then(r => r.json())
+  .then(d => el.textContent = d.ip)
+  .catch(() => el.textContent = 'Couldn’t find it. Reload to try again.');
+</script>
